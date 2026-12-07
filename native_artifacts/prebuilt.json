@@ -1,179 +1,179 @@
 {
   "schema": 1,
-  "sourceKey": "badf642a3e6bb56abf600f57e445c30c4cd1768b28072cce58d11cca040aaca4",
-  "release": "https://github.com/Telosnex/webcrypto.dart/releases/tag/native-badf642a3e6bb56a",
+  "sourceKey": "25511417da9fc4523b5ce0fa63a4077a027c1d83c23080b1b7ebb45fd2c2f02a",
+  "release": "https://github.com/Telosnex/webcrypto.dart/releases/tag/native-25511417da9fc452",
   "targets": {
     "android-arm": {
-      "runner": "ubuntu22 20261101.347.1",
+      "runner": "ubuntu22 20261129.378.1",
       "toolchain": "Android NDK 28.2.13676358, cmake version 3.31.6",
       "minOSVersion": 24,
       "files": [
         {
           "name": "libwebcrypto.so",
-          "sha256": "a62d1726221bdacd501df5268e8cbf29434bfd3ceda9c29b4b52f30b54c5d448",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/android-arm-libwebcrypto.so.gz",
-          "downloadSha256": "f022f45d831f3a6a42825e1935d59890c24e6bc46911bc933fc7a2edccdeda59",
+          "sha256": "9f3be7f251eaf614bf94cba7befe897eb8b45100413689743bb54c26912cd939",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/android-arm-libwebcrypto.so.gz",
+          "downloadSha256": "ad487bd862f8cfeaaabeec3b8a4ba24bca5933747e2c7b1e71a44f0d0de5085d",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "android-arm64": {
-      "runner": "ubuntu22 20261101.347.1",
+      "runner": "ubuntu22 20261129.378.1",
       "toolchain": "Android NDK 28.2.13676358, cmake version 3.31.6",
       "minOSVersion": 24,
       "files": [
         {
           "name": "libwebcrypto.so",
-          "sha256": "7a47f0e2f3ed10c9d44d89ba54ae7c84fb6e3c92dd5a63ec146eb4d01b1d199d",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/android-arm64-libwebcrypto.so.gz",
-          "downloadSha256": "0341ff6bc63d1c1ae507745c93c57f2916cb81888e7ed38cb8cbb8629987b5dd",
+          "sha256": "6ebe582d6015a985743f019d5bc3dc4ad99a92db105581f1c49da9512225f84c",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/android-arm64-libwebcrypto.so.gz",
+          "downloadSha256": "600bd9329da85b024fa2657af2f426dac181f52b1674ac381bf50d10ddd32519",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "android-x64": {
-      "runner": "ubuntu22 20261101.347.1",
+      "runner": "ubuntu22 20261129.378.1",
       "toolchain": "Android NDK 28.2.13676358, cmake version 3.31.6",
       "minOSVersion": 24,
       "files": [
         {
           "name": "libwebcrypto.so",
-          "sha256": "80b29430b56eb16118cbd735acbe295515c4555da8731dc5daf434646e673314",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/android-x64-libwebcrypto.so.gz",
-          "downloadSha256": "d79173a72d2bc8b423691af7bbdaf55050aed662ffdb3a84f083a1efd9cb34af",
+          "sha256": "1fed5818c69f5d2d3bade32854cc3c892699a36c7cf8b0242b12cc3a6a0a72f0",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/android-x64-libwebcrypto.so.gz",
+          "downloadSha256": "48e7422534d387e8e671b3369805138da62bf3249aa8d4fac93aff1fc8b9e00d",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "ios-arm64-iphoneos": {
-      "runner": "macos15 20261104.0514.1",
-      "toolchain": "Xcode 16.4, cmake version 4.4.5",
+      "runner": "macos15 20261130.0572.1",
+      "toolchain": "Xcode 16.4, cmake version 4.5.1",
       "minOSVersion": 13,
       "files": [
         {
           "name": "libwebcrypto.dylib",
-          "sha256": "a6d431ff20127a247a09838dbbce3bc6e1679e819cb42cb14ac4349db3c4ac8c",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/ios-arm64-iphoneos-libwebcrypto.dylib.gz",
-          "downloadSha256": "0b9581badbbb595cb07f24dcae3bce684d3121b17e1430bc5c3208b9d03a62d5",
+          "sha256": "842e6db142a881f79acc43ba03fb0f6ca492b8cc10ee0d1239ee0b34c7bf198c",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/ios-arm64-iphoneos-libwebcrypto.dylib.gz",
+          "downloadSha256": "c36e325450b804d156ef30140af373c2cdf37addba0369b7c95073f896408040",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "ios-arm64-iphonesimulator": {
-      "runner": "macos15 20261104.0514.1",
-      "toolchain": "Xcode 16.4, cmake version 4.4.5",
+      "runner": "macos15 20261130.0572.1",
+      "toolchain": "Xcode 16.4, cmake version 4.5.1",
       "minOSVersion": 13,
       "files": [
         {
           "name": "libwebcrypto.dylib",
-          "sha256": "90a20819380cc4871187eb3256f54c9d880724dc0f587b1b72916eec2e074661",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/ios-arm64-iphonesimulator-libwebcrypto.dylib.gz",
-          "downloadSha256": "546095fb6c68b2d81e2c52d833e98340f61a3ecb7836ebf0b9f16e03404434b4",
+          "sha256": "8b6be4b39c65b6b7eceb26093e4dda3e547899a649d8f81cac6df837b4bc22a9",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/ios-arm64-iphonesimulator-libwebcrypto.dylib.gz",
+          "downloadSha256": "642553179104703243c8a8b4ead2faeab33f170fbb5d9dd2ab86a7819d576fbe",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "ios-x64-iphonesimulator": {
-      "runner": "macos15 20261104.0514.1",
-      "toolchain": "Xcode 16.4, cmake version 4.4.5",
+      "runner": "macos15 20261130.0572.1",
+      "toolchain": "Xcode 16.4, cmake version 4.5.1",
       "minOSVersion": 13,
       "files": [
         {
           "name": "libwebcrypto.dylib",
-          "sha256": "4829448997180cd6ea174b7d236bf882f16dbc487f2e135454c8146afffe5833",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/ios-x64-iphonesimulator-libwebcrypto.dylib.gz",
-          "downloadSha256": "39d0666c37b9ec68b5685efc55d9bc42024a203d4e4bbafb7fa08a53845931d0",
+          "sha256": "05ac9494ffff65cc2e4d3ad3e57d48da1fdf384d41ba1ed8efca1b0561fd2a64",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/ios-x64-iphonesimulator-libwebcrypto.dylib.gz",
+          "downloadSha256": "11b58f9f0c93a946f311dbd349d2851112d8b7b80cab9db1d3db01a0afd2503e",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "linux-arm64": {
-      "runner": "ubuntu22-arm64 20261101.179.1",
+      "runner": "ubuntu22-arm64 20261129.207.1",
       "toolchain": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, cmake version 3.31.6",
       "files": [
         {
           "name": "libwebcrypto.so",
-          "sha256": "65db805f157adabdf83095915dd7e317b3479e1148d6941d9c1b3c28ad568404",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/linux-arm64-libwebcrypto.so.gz",
-          "downloadSha256": "a21a12811fdcfcdaa2265e8abed00934ca02787ee7e0a54f15ba9077ecac9dec",
+          "sha256": "8412a010d3adf3baf8c0b832fd8594582d2fa1b707c01ac02c51931b604d2f63",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/linux-arm64-libwebcrypto.so.gz",
+          "downloadSha256": "8c01ee35e17c642cef1da14208d939d093ca0039df749144814bf8e86449ced8",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "linux-x64": {
-      "runner": "ubuntu22 20261101.347.1",
+      "runner": "ubuntu22 20261129.378.1",
       "toolchain": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, cmake version 3.31.6",
       "files": [
         {
           "name": "libwebcrypto.so",
-          "sha256": "6e25a4ad41d21971e8a223e95674a97fc8a3e4a212ba0f011d82d711346c5818",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/linux-x64-libwebcrypto.so.gz",
-          "downloadSha256": "5e06e65b8b3e8da741989ae77ca8994f5bd105394f32044c8b292add46993ca7",
+          "sha256": "f12d2295c51bb20424c3cf1b880c9a0a5b24805edf805eb98ef80d86133fb464",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/linux-x64-libwebcrypto.so.gz",
+          "downloadSha256": "d90cbd4272bfa13be592441d3fbaf41d33940912ac9b926a9c1e59e83ed34473",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "macos-arm64": {
-      "runner": "macos15 20261104.0514.1",
-      "toolchain": "Xcode 16.4, cmake version 4.4.5",
+      "runner": "macos15 20261130.0572.1",
+      "toolchain": "Xcode 16.4, cmake version 4.5.1",
       "minOSVersion": 12,
       "files": [
         {
           "name": "libwebcrypto.dylib",
-          "sha256": "89d60e9dac9a0850e064cc7c935f1ff4568ec9a984a3fe60a3e4363429569d5f",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/macos-arm64-libwebcrypto.dylib.gz",
-          "downloadSha256": "ee3e95c18cf000f705da601d43b8e7d78b6ae1288794c949a5654273c1566ae8",
+          "sha256": "49dcbd92d6ea30c826e6d7d7dece5b5567b350e13a046fcd2d1c09ceb9940750",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/macos-arm64-libwebcrypto.dylib.gz",
+          "downloadSha256": "406ea7dc944899f25277ecc5e3386b8789ef6c79040a39c728d8370275cb25ba",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "macos-x64": {
-      "runner": "macos15 20261104.0514.1",
-      "toolchain": "Xcode 16.4, cmake version 4.4.5",
+      "runner": "macos15 20261130.0572.1",
+      "toolchain": "Xcode 16.4, cmake version 4.5.1",
       "minOSVersion": 12,
       "files": [
         {
           "name": "libwebcrypto.dylib",
-          "sha256": "f574c753d80a21f3e1938a813cf4d18bd9968909ed2462648fecb1c69d4c7c42",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/macos-x64-libwebcrypto.dylib.gz",
-          "downloadSha256": "666e0a346d13fac9341395353e3d2c10ddff1f4ca144c0b63cefcd37c9da42a4",
+          "sha256": "a00b55bce7712bda64762434ff8c81d360a75c1dcd9e9b63c70066a254869741",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/macos-x64-libwebcrypto.dylib.gz",
+          "downloadSha256": "c357c573e32075a65011e08df944b868b5f0f77d29d60d335c1ad5849a19d16a",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "windows-arm64": {
-      "runner": "win11-vs2026-arm64 20261101.203.1",
-      "toolchain": "Visual Studio 18.11.3, cmake version 4.4.5, NASM 2.16.03",
+      "runner": "win11-vs2026-arm64 20261127.230.1",
+      "toolchain": "Visual Studio 18.12.1, cmake version 4.5.1, NASM 2.16.03",
       "files": [
         {
           "name": "webcrypto.dll",
-          "sha256": "a100165fd2fe5e71721971dc76754b2d0d7607f45e8da1388f181a2f4ed77d8e",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/windows-arm64-webcrypto.dll.gz",
-          "downloadSha256": "9dfd4701603767caaeefb4218abda3761e3e4179cea7f7a1faf7d86209f90e93",
+          "sha256": "4f24eea11589eecdd7ea4537d1d71bdd306accd946a8c8760b04d97d9e4b9116",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/windows-arm64-webcrypto.dll.gz",
+          "downloadSha256": "dc42ae433ae7cee02921ae0dfa35bc3ae319bc6124215933bfc370655ff28d21",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
       ]
     },
     "windows-x64": {
-      "runner": "win22 20261101.353.1",
-      "toolchain": "Visual Studio 17.14.44, cmake version 3.31.6, NASM 2.16.03",
+      "runner": "win22 20261129.381.1",
+      "toolchain": "Visual Studio 17.14.45, cmake version 3.31.6, NASM 2.16.03",
       "files": [
         {
           "name": "webcrypto.dll",
-          "sha256": "bca4f8fc43b7d9148e56f568be6d00690ebf233e77a1dfb9dfd92ee4ef426128",
-          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-badf642a3e6bb56a/windows-x64-webcrypto.dll.gz",
-          "downloadSha256": "5411af532385009ecda240646bf85e552829ef522df19f6ae441e4b7f104fba1",
+          "sha256": "97fefaceac86ec4ceedd3dbb0f512eacb6be2b03e5d62d6431895256d20bfd53",
+          "url": "https://github.com/Telosnex/webcrypto.dart/releases/download/native-25511417da9fc452/windows-x64-webcrypto.dll.gz",
+          "downloadSha256": "9936e54fdb1286627a4f6884e7b56e143cdafca0d32252106eafba056f2089c3",
           "delivery": "bundle",
           "asset": "webcrypto.dart"
         }
