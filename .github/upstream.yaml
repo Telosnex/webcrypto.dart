@@ -14,3 +14,5 @@ sources:
     branch: https://github.com/google/webcrypto.dart
     pin: 0fa20bdc3d790aee9caec65a9cf88b6e499c153d
     lag_days: 7
+    # Upstream moved BoringSSL to package:boring (PR #475). Not merged yet.
+    seen: 15fa6976ebd2c4605cf34b4079e3eaf3f8c67887
