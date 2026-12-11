@@ -19,7 +19,7 @@ trap 'rm -rf "$tmp"' EXIT
   "$boringssl/crypto/bytestring/cbs.cc" \
   "$boringssl/crypto/mem.cc" \
   --no-entry -sSTANDALONE_WASM=1 -sALLOW_MEMORY_GROWTH=0 \
-  -sSTACK_SIZE=65536 -sINITIAL_MEMORY=131072 \
+  -Wl,--stack-first -sSTACK_SIZE=65536 -sINITIAL_MEMORY=131072 \
   -sEXPORTED_FUNCTIONS='["_malloc","_free","_mlkem_keygen","_mlkem_validate_public_key","_mlkem_encap","_mlkem_decap","_emscripten_stack_get_base","_emscripten_stack_get_end"]' \
   -o "$tmp/mlkem.wasm"
 
@@ -33,8 +33,37 @@ const exports_ = new WebAssembly.Instance(module_).exports;
 exports_._initialize();
 const low = exports_.emscripten_stack_get_end();
 const high = exports_.emscripten_stack_get_base();
-assert.ok(low >= 0 && high - low === 65536);
-assert.ok(high <= exports_.memory.buffer.byteLength);
+assert.equal(low, 0);
+assert.equal(high, 65536);
+assert.equal(exports_.memory.buffer.byteLength, 131072);
+
+// Measure peak written stack depth for the exact optimized binary, without
+// retaining a profiling export. The marker is overwritten by C stack writes.
+const memory = new Uint8Array(exports_.memory.buffer);
+const probe = (name, run) => {
+  memory.fill(0xa5, low, high);
+  run();
+  const firstWrite = memory.findIndex((byte) => byte !== 0xa5);
+  assert.ok(firstWrite >= high / 2 && firstWrite < high);
+  console.log(`ML-KEM-1024 ${name}: ${high - firstWrite} stack bytes touched`);
+  memory.fill(0, low, high);
+};
+const ptr = exports_.malloc(64 + 1568 + 32 + 1568 + 32);
+assert.ok(ptr >= high);
+const pk = ptr + 64;
+const entropy = pk + 1568;
+const ct = entropy + 32;
+const ss = ct + 1568;
+probe('keygen', () => exports_.mlkem_keygen(ptr, pk));
+probe('parse', () => assert.equal(exports_.mlkem_validate_public_key(pk), 1));
+probe('encap', () => assert.equal(exports_.mlkem_encap(pk, entropy, ct, ss), 1));
+const shared = memory.slice(ss, ss + 32);
+probe('decap', () => assert.equal(exports_.mlkem_decap(ptr, ct, ss), 1));
+assert.deepEqual(memory.slice(ss, ss + 32), shared);
+memory[ct] ^= 1;
+probe('implicit rejection', () => assert.equal(exports_.mlkem_decap(ptr, ct, ss), 1));
+assert.notDeepEqual(memory.slice(ss, ss + 32), shared);
+exports_.free(ptr);
 console.log(`ML-KEM-1024 wasm: ${bytes.length} bytes`);
 JS
 
