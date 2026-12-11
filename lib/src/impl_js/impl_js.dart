@@ -15,7 +15,7 @@
 library;
 
 import 'dart:async';
-import 'dart:convert' show base64Url;
+import 'dart:convert' show base64Url, base64;
 import 'dart:js_interop';
 import 'dart:typed_data';
 
@@ -31,6 +31,8 @@ part 'impl_js.ecdh.dart';
 part 'impl_js.ecdsa.dart';
 part 'impl_js.hkdf.dart';
 part 'impl_js.hmac.dart';
+part 'impl_js.mlkem.dart';
+part 'impl_js.mlkem_wasm.g.dart';
 part 'impl_js.pbkdf2.dart';
 part 'impl_js.random.dart';
 part 'impl_js.rsaoaep.dart';
@@ -90,6 +92,12 @@ final class _WebCryptoImpl implements WebCryptoImpl {
 
   @override
   final rsaSsaPkcs1v15PublicKey = const _StaticRsaSsaPkcs1V15PublicKeyImpl();
+
+  @override
+  final mlKem1024PrivateKey = const _StaticMlKem1024PrivateKeyImpl();
+
+  @override
+  final mlKem1024PublicKey = const _StaticMlKem1024PublicKeyImpl();
 
   @override
   final sha1 = const _HashImpl('SHA-1');

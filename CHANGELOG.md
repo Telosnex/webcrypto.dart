@@ -6,6 +6,8 @@
 * Preserved the `globalThis` web-worker compatibility fix.
 * Fixed Windows arm64 builds: disable MSVC warning C4702 (unreachable code),
   matching upstream BoringSSL.
+* Added ML-KEM-1024 key encapsulation on native platforms and the web,
+  using BoringSSL and an embedded WebAssembly module for browsers.
 
 # 0.6.2
 * Fixed incorrect RSA public exponents during native key generation on
