@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -118,4 +119,39 @@ void main() {
       );
     },
   );
+
+  test(
+    'rejects ciphertext when its List disposes the key during copy',
+    () async {
+      final privateKey = await MlKem1024PrivateKey.fromSeed(Uint8List(64));
+      addTearDown(privateKey.dispose);
+      final ciphertext = _DisposingCiphertext(privateKey);
+      await expectLater(privateKey.decapsulate(ciphertext), throwsStateError);
+      expect(ciphertext.read, isTrue);
+    },
+  );
+}
+
+final class _DisposingCiphertext extends ListBase<int> {
+  final MlKem1024PrivateKey _key;
+  bool read = false;
+
+  _DisposingCiphertext(this._key);
+
+  @override
+  int get length => 1568;
+
+  @override
+  set length(int value) => throw UnsupportedError('read-only');
+
+  @override
+  int operator [](int index) {
+    read = true;
+    _key.dispose();
+    return 0;
+  }
+
+  @override
+  void operator []=(int index, int value) =>
+      throw UnsupportedError('read-only');
 }

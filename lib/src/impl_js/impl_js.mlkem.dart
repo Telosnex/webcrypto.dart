@@ -173,6 +173,9 @@ final class _StaticMlKem1024PrivateKeyImpl
     }
     final copy = Uint8List.fromList(seed);
     try {
+      if (copy.length != MlKem1024Lengths.seed) {
+        throw FormatException('ML-KEM-1024 seed must be 64 bytes');
+      }
       final wasm = await _MlKemWasm.instance;
       return _MlKem1024PrivateKeyImpl(wasm, copy, wasm.keygen(copy));
     } catch (_) {
@@ -199,14 +202,22 @@ final class _MlKem1024PrivateKeyImpl implements MlKem1024PrivateKeyImpl {
 
   @override
   Future<Uint8List> decapsulate(List<int> ciphertext) async {
-    final seed = _seed;
-    if (seed == null) {
+    if (_seed == null) {
       throw StateError('ML-KEM private key has been disposed');
     }
     if (ciphertext.length != MlKem1024Lengths.ciphertext) {
       throw FormatException('ML-KEM-1024 ciphertext must be 1568 bytes');
     }
-    return _wasm.decapsulate(seed, Uint8List.fromList(ciphertext));
+    final copy = Uint8List.fromList(ciphertext);
+    // Iteration over a caller-provided List may reenter and dispose this key.
+    final seed = _seed;
+    if (seed == null) {
+      throw StateError('ML-KEM private key has been disposed');
+    }
+    if (copy.length != MlKem1024Lengths.ciphertext) {
+      throw FormatException('ML-KEM-1024 ciphertext must be 1568 bytes');
+    }
+    return _wasm.decapsulate(seed, copy);
   }
 
   @override
@@ -229,6 +240,9 @@ final class _StaticMlKem1024PublicKeyImpl
       throw FormatException('ML-KEM-1024 public key must be 1568 bytes');
     }
     final encoded = Uint8List.fromList(keyData);
+    if (encoded.length != MlKem1024Lengths.publicKey) {
+      throw FormatException('ML-KEM-1024 public key must be 1568 bytes');
+    }
     final wasm = await _MlKemWasm.instance;
     if (!wasm.validatePublicKey(encoded)) {
       throw FormatException('Invalid ML-KEM-1024 public key');
