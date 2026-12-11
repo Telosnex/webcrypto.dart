@@ -95,3 +95,17 @@ const knownDecapCiphertext =
     '7OwIXMqmiTiuSsPEJPfkgEOevSyZK19vlewkS2V9veqprhEKr01ov04nQQ1Dzu8+iOnHF91E'
     'ye4=';
 const knownDecapSharedSecret = 'SJ3R6cK+SvNIK9s1uybOdg5uQU2m7L5ImYV0ioJfHNY=';
+
+// Seed-based implicit-rejection KATs derived independently using
+// kyber-py==1.2.0 (https://pypi.org/project/kyber-py/1.2.0/):
+//   _, dk = ML_KEM_1024.key_derive(seed)
+//   expected = ML_KEM_1024.decaps(dk, ciphertext)
+// Cross-checked both outputs against Python hashlib.shake_256(seed[32:] +
+// ciphertext).digest(32), i.e. J(z || c) from FIPS 203, Algorithm 18.
+// The independent implementation also matched the valid KAT above.
+// BoringSSL seed and ciphertext above, with ciphertext byte 0 XORed with 1:
+const bitFlippedDecapSharedSecret =
+    'u/mrWZb9lsvldMxfDUaSN7glM6sQ5zluCGs/dOTj50k=';
+// The NIST ACVP key-generation seed above and a 1568-byte all-zero ciphertext:
+const zeroCiphertextDecapSharedSecret =
+    '7zD6mQexGsIdU55A8q84ggqtB+ic0lTCwF9wsWW6Uwg=';

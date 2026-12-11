@@ -93,18 +93,35 @@ void main() {
     },
   );
 
-  test('implicitly rejects a tampered ciphertext without throwing', () async {
-    final privateKey = await MlKem1024PrivateKey.fromSeed(
-      base64Decode(knownDecapSeed),
-    );
-    addTearDown(privateKey.dispose);
-    final tampered = base64Decode(knownDecapCiphertext);
-    tampered[0] ^= 1;
-    final rejected = await privateKey.decapsulate(tampered);
-    expect(rejected, hasLength(32));
-    expect(rejected, isNot(base64Decode(knownDecapSharedSecret)));
-    expect(await privateKey.decapsulate(tampered), rejected);
-  });
+  test(
+    'matches the implicit-rejection KAT for a bit-flipped ciphertext',
+    () async {
+      final privateKey = await MlKem1024PrivateKey.fromSeed(
+        base64Decode(knownDecapSeed),
+      );
+      addTearDown(privateKey.dispose);
+      final tampered = base64Decode(knownDecapCiphertext);
+      tampered[0] ^= 1;
+      expect(
+        await privateKey.decapsulate(tampered),
+        base64Decode(bitFlippedDecapSharedSecret),
+      );
+    },
+  );
+
+  test(
+    'matches the implicit-rejection KAT for an all-zero ciphertext',
+    () async {
+      final privateKey = await MlKem1024PrivateKey.fromSeed(
+        base64Decode(acvpSeed),
+      );
+      addTearDown(privateKey.dispose);
+      expect(
+        await privateKey.decapsulate(Uint8List(1568)),
+        base64Decode(zeroCiphertextDecapSharedSecret),
+      );
+    },
+  );
 
   test(
     'disposing a private key is idempotent and prevents further use',
