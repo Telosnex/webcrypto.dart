@@ -147,6 +147,9 @@ final class _StaticMlKem1024PublicKeyImpl
         ssl.MLKEM1024_parse_public_key(key, cbs),
         message: 'Invalid ML-KEM-1024 public key',
       );
+      if (cbs.ref.len != 0) {
+        throw FormatException('Trailing data in ML-KEM-1024 public key');
+      }
       final result = _MlKem1024PublicKeyImpl(key);
       scope.move(key);
       return result;
