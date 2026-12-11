@@ -43,6 +43,7 @@ part 'impl_ffi.ecdsa.dart';
 part 'impl_ffi.hkdf.dart';
 part 'impl_ffi.hmac.dart';
 part 'impl_ffi.mlkem.dart';
+part 'impl_ffi.mldsa.dart';
 part 'impl_ffi.pbkdf2.dart';
 part 'impl_ffi.random.dart';
 part 'impl_ffi.rsaoaep.dart';
@@ -111,6 +112,9 @@ final class _WebCryptoImpl implements WebCryptoImpl {
 
   @override
   final mlKem1024PublicKey = const _StaticMlKem1024PublicKeyImpl();
+
+  @override
+  final mlDsaPublicKey = const _StaticMlDsaPublicKeyImpl();
 
   @override
   final sha1 = const _Sha1();

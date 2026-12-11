@@ -46,6 +46,7 @@ part 'webcrypto.rsaoaep.dart';
 part 'webcrypto.rsapss.dart';
 part 'webcrypto.rsassapkcs1v15.dart';
 part 'webcrypto.mlkem.dart';
+part 'webcrypto.mldsa.dart';
 
 void _checkRsaModulusLength(int modulusLength) {
   if (modulusLength < 0 || modulusLength > 0xffffffff) {

@@ -11,7 +11,7 @@ extension type _WasmInstantiation(JSObject _) implements JSObject {
 }
 
 extension type _WasmInstance(JSObject _) implements JSObject {
-  external _MlKemExports get exports;
+  external _PqExports get exports;
 }
 
 extension type _WasmMemory(JSObject _) implements JSObject {
@@ -22,7 +22,7 @@ extension type _WasmBuffer(JSArrayBuffer _) implements JSArrayBuffer {
   external int get byteLength;
 }
 
-extension type _MlKemExports(JSObject _) implements JSObject {
+extension type _PqExports(JSObject _) implements JSObject {
   external _WasmMemory get memory;
   @JS('_initialize')
   external void initialize();
@@ -40,6 +40,23 @@ extension type _MlKemExports(JSObject _) implements JSObject {
   external int encap(int publicKey, int entropy, int ciphertext, int secret);
   @JS('mlkem_decap')
   external int decap(int seed, int ciphertext, int secret);
+  @JS('mldsa_state_bytes')
+  external int mlDsaStateBytes();
+  @JS('mldsa_validate_public_key')
+  external int mlDsaValidatePublicKey(int set, int key, int keyLength);
+  @JS('mldsa_begin')
+  external int mlDsaBegin(
+    int set,
+    int state,
+    int key,
+    int keyLength,
+    int context,
+    int contextLength,
+  );
+  @JS('mldsa_update')
+  external void mlDsaUpdate(int set, int state, int message, int length);
+  @JS('mldsa_finish')
+  external int mlDsaFinish(int set, int state, int signature, int length);
 }
 
 extension type _WasmByteView(JSUint8Array _) implements JSUint8Array {
@@ -48,35 +65,44 @@ extension type _WasmByteView(JSUint8Array _) implements JSUint8Array {
 
 const _encapEntropyLength = 32;
 
-final class _MlKemWasm {
-  static final Future<_MlKemWasm> instance = _initialize();
+final class _PqWasm {
+  static final Future<_PqWasm> instance = _initialize();
 
-  static Future<_MlKemWasm> _initialize() async {
+  static Future<_PqWasm> _initialize() async {
     final bytes = base64.decode(mlKemWasmBase64);
     if (sha256.convert(bytes).toString() != mlKemWasmSha256) {
-      throw StateError('Embedded ML-KEM WASM failed its SHA-256 check');
+      throw StateError('Embedded post-quantum WASM failed its SHA-256 check');
     }
     final result = await _instantiateWasm(bytes.toJS).toDart;
     final exports = result.instance.exports;
     exports.initialize();
-    return _MlKemWasm(exports);
+    return _PqWasm(exports);
   }
 
-  final _MlKemExports _exports;
-  final JSArrayBuffer _originalMemory;
-  final int _stackEnd;
-  final int _stackLength;
+  static const _expectedMemoryBytes = 256 * 1024;
+  static const _stackLength = 64 * 1024;
 
-  _MlKemWasm(this._exports)
+  final _PqExports _exports;
+  final JSArrayBuffer _originalMemory;
+  final int _mlDsaStateLength;
+  bool _broken = false;
+
+  _PqWasm(this._exports)
     : _originalMemory = _exports.memory.buffer,
-      _stackEnd = _exports.stackEnd(),
-      _stackLength = _exports.stackBase() - _exports.stackEnd();
+      _mlDsaStateLength = _exports.mlDsaStateBytes() {
+    if (_exports.stackEnd() != 0 || _exports.stackBase() != _stackLength) {
+      throw StateError('Unexpected post-quantum WASM stack layout');
+    }
+    if (_mlDsaStateLength <= 0 || _mlDsaStateLength > 9 * 1024) {
+      throw StateError('Unexpected ML-DSA WASM state size');
+    }
+    _checkMemory(_originalMemory);
+  }
 
   void _checkMemory(JSArrayBuffer memory) {
-    const expectedBytes = 128 * 1024;
     if (!memory.strictEquals(_originalMemory).toDart ||
-        _WasmBuffer(memory).byteLength != expectedBytes) {
-      throw StateError('ML-KEM WASM memory changed');
+        _WasmBuffer(memory).byteLength != _expectedMemoryBytes) {
+      throw StateError('Post-quantum WASM memory changed');
     }
   }
 
@@ -89,31 +115,51 @@ final class _MlKemWasm {
   /// The module has fixed linear memory and no host imports. Keep the whole
   /// operation synchronous, so there can be no concurrent use of the stack.
   T _withWorkspace<T>(int length, T Function(int) run) {
-    _checkMemory(_exports.memory.buffer);
-    var workspace = 0;
+    if (_broken) {
+      throw StateError('Post-quantum WASM failed during a previous operation');
+    }
+    if (length <= 0 || length > _expectedMemoryBytes - _stackLength) {
+      throw StateError('Invalid post-quantum WASM workspace length');
+    }
     try {
-      workspace = _exports.malloc(length);
-      if (workspace == 0) {
-        throw StateError('Could not allocate ML-KEM workspace');
-      }
-      return run(workspace);
-    } finally {
+      _checkMemory(_exports.memory.buffer);
+      var workspace = 0;
+      var completed = false;
       try {
-        if (workspace != 0) {
-          // Resolve the current buffer even if it was unexpectedly replaced.
-          // Memory growth preserves the workspace contents at the same offset.
-          _WasmByteView(
-            JSUint8Array(_exports.memory.buffer, workspace, length),
-          ).fill(0);
-          _exports.free(workspace);
+        final ptr = _exports.malloc(length);
+        if (ptr < _stackLength || ptr > _expectedMemoryBytes - length) {
+          throw StateError('Could not allocate post-quantum WASM workspace');
         }
+        workspace = ptr;
+        final result = run(workspace);
+        _checkMemory(_exports.memory.buffer);
+        completed = true;
+        return result;
       } finally {
-        // Includes the full private key struct and BoringSSL/Keccak scratch,
-        // even when an operation failed. No C frames are active at this point.
-        final memory = _exports.memory.buffer;
-        _WasmByteView(JSUint8Array(memory, _stackEnd, _stackLength)).fill(0);
-        _checkMemory(memory);
+        try {
+          if (workspace != 0) {
+            // Resolve the current buffer even if it was unexpectedly replaced.
+            // Memory growth preserves the workspace contents at the same offset.
+            _WasmByteView(
+              JSUint8Array(_exports.memory.buffer, workspace, length),
+            ).fill(0);
+            // Don't enter C again if the previous call may have trapped and
+            // left its stack pointer or allocator state inconsistent.
+            if (completed) {
+              _exports.free(workspace);
+            }
+          }
+        } finally {
+          // Includes the full private key struct and BoringSSL/Keccak scratch,
+          // even when an operation failed. No C frames are active now.
+          final memory = _exports.memory.buffer;
+          _WasmByteView(JSUint8Array(memory, 0, _stackLength)).fill(0);
+          _checkMemory(memory);
+        }
       }
+    } catch (_) {
+      _broken = true;
+      rethrow;
     }
   }
 
@@ -198,7 +244,7 @@ final class _StaticMlKem1024PrivateKeyImpl
       if (copy.length != MlKem1024Lengths.seed) {
         throw FormatException('ML-KEM-1024 seed must be 64 bytes');
       }
-      final wasm = await _MlKemWasm.instance;
+      final wasm = await _PqWasm.instance;
       return _MlKem1024PrivateKeyImpl(wasm, copy, wasm.keygen(copy));
     } catch (_) {
       copy.fillRange(0, copy.length, 0);
@@ -208,7 +254,7 @@ final class _StaticMlKem1024PrivateKeyImpl
 }
 
 final class _MlKem1024PrivateKeyImpl implements MlKem1024PrivateKeyImpl {
-  final _MlKemWasm _wasm;
+  final _PqWasm _wasm;
   final Uint8List _publicKey;
   Uint8List? _seed;
 
@@ -265,7 +311,7 @@ final class _StaticMlKem1024PublicKeyImpl
     if (encoded.length != MlKem1024Lengths.publicKey) {
       throw FormatException('ML-KEM-1024 public key must be 1568 bytes');
     }
-    final wasm = await _MlKemWasm.instance;
+    final wasm = await _PqWasm.instance;
     if (!wasm.validatePublicKey(encoded)) {
       throw FormatException('Invalid ML-KEM-1024 public key');
     }
@@ -274,7 +320,7 @@ final class _StaticMlKem1024PublicKeyImpl
 }
 
 final class _MlKem1024PublicKeyImpl implements MlKem1024PublicKeyImpl {
-  final _MlKemWasm _wasm;
+  final _PqWasm _wasm;
   final Uint8List _encoded;
 
   _MlKem1024PublicKeyImpl(this._wasm, this._encoded);

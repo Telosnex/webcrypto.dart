@@ -24,6 +24,7 @@ part 'impl_stub.aesctr.dart';
 part 'impl_stub.aesgcm.dart';
 part 'impl_stub.hmac.dart';
 part 'impl_stub.mlkem.dart';
+part 'impl_stub.mldsa.dart';
 part 'impl_stub.pbkdf2.dart';
 part 'impl_stub.ecdh.dart';
 part 'impl_stub.ecdsa.dart';
@@ -92,6 +93,9 @@ final class _WebCryptoImpl implements WebCryptoImpl {
 
   @override
   final mlKem1024PublicKey = const _StaticMlKem1024PublicKeyImpl();
+
+  @override
+  final mlDsaPublicKey = const _StaticMlDsaPublicKeyImpl();
 
   @override
   final sha1 = const _HashImpl();

@@ -8,6 +8,8 @@
   matching upstream BoringSSL.
 * Added ML-KEM-1024 key encapsulation on native platforms and the web,
   using BoringSSL and an embedded WebAssembly module for browsers.
+* Added pure ML-DSA-65 and ML-DSA-87 signature verification on native
+  platforms and the web, with raw and DER SPKI public key import.
 
 # 0.6.2
 * Fixed incorrect RSA public exponents during native key generation on
