@@ -18,6 +18,10 @@ extension type _WasmMemory(JSObject _) implements JSObject {
   external JSArrayBuffer get buffer;
 }
 
+extension type _WasmBuffer(JSArrayBuffer _) implements JSArrayBuffer {
+  external int get byteLength;
+}
+
 extension type _MlKemExports(JSObject _) implements JSObject {
   external _WasmMemory get memory;
   @JS('_initialize')
@@ -57,27 +61,36 @@ final class _MlKemWasm {
   }
 
   final _MlKemExports _exports;
-  final JSArrayBuffer _memory;
-  final _WasmByteView _stack;
+  final JSArrayBuffer _originalMemory;
+  final int _stackEnd;
+  final int _stackLength;
 
   _MlKemWasm(this._exports)
-    : _memory = _exports.memory.buffer,
-      _stack = _WasmByteView(
-        JSUint8Array(
-          _exports.memory.buffer,
-          _exports.stackEnd(),
-          _exports.stackBase() - _exports.stackEnd(),
-        ),
-      );
+    : _originalMemory = _exports.memory.buffer,
+      _stackEnd = _exports.stackEnd(),
+      _stackLength = _exports.stackBase() - _exports.stackEnd();
 
-  JSUint8Array _view(int start, int length) =>
-      JSUint8Array(_memory, start, length);
+  void _checkMemory(JSArrayBuffer memory) {
+    const expectedBytes = 128 * 1024;
+    if (!memory.strictEquals(_originalMemory).toDart ||
+        _WasmBuffer(memory).byteLength != expectedBytes) {
+      throw StateError('ML-KEM WASM memory changed');
+    }
+  }
+
+  JSUint8Array _view(int start, int length) {
+    final memory = _exports.memory.buffer;
+    _checkMemory(memory);
+    return JSUint8Array(memory, start, length);
+  }
 
   /// The module has fixed linear memory and no host imports. Keep the whole
   /// operation synchronous, so there can be no concurrent use of the stack.
   T _withWorkspace<T>(int length, T Function(int) run) {
-    final workspace = _exports.malloc(length);
+    _checkMemory(_exports.memory.buffer);
+    var workspace = 0;
     try {
+      workspace = _exports.malloc(length);
       if (workspace == 0) {
         throw StateError('Could not allocate ML-KEM workspace');
       }
@@ -85,13 +98,19 @@ final class _MlKemWasm {
     } finally {
       try {
         if (workspace != 0) {
-          _WasmByteView(_view(workspace, length)).fill(0);
+          // Resolve the current buffer even if it was unexpectedly replaced.
+          // Memory growth preserves the workspace contents at the same offset.
+          _WasmByteView(
+            JSUint8Array(_exports.memory.buffer, workspace, length),
+          ).fill(0);
           _exports.free(workspace);
         }
       } finally {
         // Includes the full private key struct and BoringSSL/Keccak scratch,
         // even when an operation failed. No C frames are active at this point.
-        _stack.fill(0);
+        final memory = _exports.memory.buffer;
+        _WasmByteView(JSUint8Array(memory, _stackEnd, _stackLength)).fill(0);
+        _checkMemory(memory);
       }
     }
   }
@@ -135,6 +154,7 @@ final class _MlKemWasm {
       // Write CSPRNG output directly into the workspace so no separate
       // entropy buffer (on either Dart compiler) survives the operation.
       subtle.window.crypto.getRandomValues(_view(entropy, _encapEntropyLength));
+      _checkMemory(_exports.memory.buffer);
       if (_exports.encap(ptr, entropy, ciphertext, secret) != 1) {
         throw StateError('ML-KEM encapsulation failed');
       }
