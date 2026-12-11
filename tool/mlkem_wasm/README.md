@@ -23,7 +23,7 @@ Set `EMXX` to select a specific `em++`. Changing compiler versions may change
 binary bytes. After reviewing a changed binary, update the separate SHA-256
 pin in `lib/src/impl_js/mlkem_wasm_sha256.dart`. The loader checks this pin
 before instantiation. The script uses the BoringSSL sources in the checkout
-and does not download them. The unencoded module is 24,043 bytes.
+and does not download them. The unencoded module is 24,012 bytes.
 
 The source lives under `tool/`, outside the native-artifact source key. Keep
 the generated Dart part and the source/build script in sync when updating

@@ -5,4 +5,4 @@
 // mismatch; it is not an authenticity check against an attacker who can
 // replace both the embedded bytes and their expected hash.
 const mlKemWasmSha256 =
-    'b887273e3e84d1dbfb99c2d88a1acfca48389bc486dd462087bcb8e027dc7b58';
+    '8d4382ad3d9872b52a1970428c015f5b8bb323ffa659c3acd6bf9c209994de2e';
