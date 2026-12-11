@@ -35,8 +35,8 @@ dart pub get --no-example
 section 'dart test (vm,chrome,firefox)'
 run_with_xvfb dart test -p vm,chrome,firefox
 
-section 'ML-KEM-1024 dart2wasm tests (chrome,firefox)'
-run_with_xvfb dart test -p chrome,firefox -c dart2wasm test/mlkem1024_test.dart
+section 'ML-KEM and ML-DSA dart2wasm tests (chrome,firefox)'
+run_with_xvfb dart test -p chrome,firefox -c dart2wasm test/mlkem1024_test.dart test/mldsa_test.dart
 
 cd "$DIR/../example/webcrypto_demo_flutter_app"
 
