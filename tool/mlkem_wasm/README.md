@@ -20,7 +20,9 @@ Use Emscripten, Node.js (for the binary's import/stack checks) and Python 3
 using Homebrew `emscripten` **6.0.10_1** on macOS arm64 (`em++` reports
 `6.0.10-git`, Clang `24.0.0git`, LLD `24.0.0`, Binaryen `wasm-opt` 132).
 Set `EMXX` to select a specific `em++`. Changing compiler versions may change
-binary bytes. The script uses the BoringSSL sources already in the checkout
+binary bytes. After reviewing a changed binary, update the separate SHA-256
+pin in `lib/src/impl_js/mlkem_wasm_sha256.dart`. The loader checks this pin
+before instantiation. The script uses the BoringSSL sources in the checkout
 and does not download them. The unencoded module is 24,043 bytes.
 
 The source lives under `tool/`, outside the native-artifact source key. Keep

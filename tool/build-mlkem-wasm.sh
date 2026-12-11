@@ -80,8 +80,6 @@ print('''// Copyright 2026 The webcrypto.dart authors.
 // GENERATED CODE - DO NOT MODIFY BY HAND.
 // To regenerate: tool/build-mlkem-wasm.sh
 
-part of 'impl_js.dart';
-
-const _mlKemWasm =''')
+const mlKemWasmBase64 =''')
 print('\n'.join(f"    '{line}'" for line in textwrap.wrap(wasm, 72)) + ';')
 PY

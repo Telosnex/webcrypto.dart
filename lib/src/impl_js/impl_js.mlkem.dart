@@ -52,9 +52,11 @@ final class _MlKemWasm {
   static final Future<_MlKemWasm> instance = _initialize();
 
   static Future<_MlKemWasm> _initialize() async {
-    final result = await _instantiateWasm(
-      base64.decode(_mlKemWasm).toJS,
-    ).toDart;
+    final bytes = base64.decode(mlKemWasmBase64);
+    if (sha256.convert(bytes).toString() != mlKemWasmSha256) {
+      throw StateError('Embedded ML-KEM WASM failed its SHA-256 check');
+    }
+    final result = await _instantiateWasm(bytes.toJS).toDart;
     final exports = result.instance.exports;
     exports.initialize();
     return _MlKemWasm(exports);

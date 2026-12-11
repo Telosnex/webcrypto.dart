@@ -19,9 +19,12 @@ import 'dart:convert' show base64Url, base64;
 import 'dart:js_interop';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:webcrypto/src/impl_interface/impl_interface.dart';
 
 import '../crypto_subtle.dart' as subtle;
+import 'impl_js.mlkem_wasm.g.dart';
+import 'mlkem_wasm_sha256.dart';
 
 part 'impl_js.aescbc.dart';
 part 'impl_js.aesctr.dart';
@@ -32,7 +35,6 @@ part 'impl_js.ecdsa.dart';
 part 'impl_js.hkdf.dart';
 part 'impl_js.hmac.dart';
 part 'impl_js.mlkem.dart';
-part 'impl_js.mlkem_wasm.g.dart';
 part 'impl_js.pbkdf2.dart';
 part 'impl_js.random.dart';
 part 'impl_js.rsaoaep.dart';
