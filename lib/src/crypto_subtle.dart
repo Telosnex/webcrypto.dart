@@ -368,6 +368,23 @@ extension type JSRsaOtherPrimesInfo(JSObject _) implements JSObject {
 }
 
 TypedData getRandomValues(TypedData array) {
+  if (array is Uint8List) {
+    // Uint8List.toJS may clone its input under dart2wasm, but may alias it
+    // under dart2js. Use separate scratch storage that we can always wipe,
+    // including if getRandomValues or the copy fails.
+    final jsArray = JSUint8Array.withLength(array.length);
+    final scratch = jsArray.toDart;
+    try {
+      window.crypto.getRandomValues(jsArray);
+      for (var i = 0; i < array.length; i++) {
+        array[i] = scratch[i];
+      }
+    } finally {
+      scratch.fillRange(0, scratch.length, 0);
+    }
+    return array;
+  }
+
   // The `.toJS` on `Uint8List` (and friends) may:
   //   * cast,
   //   * create a wrapper, or,
@@ -382,14 +399,7 @@ TypedData getRandomValues(TypedData array) {
   // was not cast.
   //
   // See also: https://github.com/dart-lang/sdk/issues/59651
-  if (array is Uint8List) {
-    final jsArray = array.toJS;
-    window.crypto.getRandomValues(jsArray);
-    final dartArray = jsArray.toDart;
-    if (array != dartArray) {
-      array.setAll(0, dartArray);
-    }
-  } else if (array is Uint16List) {
+  if (array is Uint16List) {
     final jsArray = array.toJS;
     window.crypto.getRandomValues(jsArray);
     final dartArray = jsArray.toDart;
