@@ -168,6 +168,9 @@ Future<void> generateBoringSslBindings(Uri packageRoot) {
         packageRoot.resolve('third_party/boringssl/src/include/openssl/hkdf.h'),
         packageRoot.resolve('third_party/boringssl/src/include/openssl/hmac.h'),
         packageRoot.resolve('third_party/boringssl/src/include/openssl/mem.h'),
+        packageRoot.resolve(
+          'third_party/boringssl/src/include/openssl/mlkem.h',
+        ),
         packageRoot.resolve('third_party/boringssl/src/include/openssl/rand.h'),
         packageRoot.resolve('third_party/boringssl/src/include/openssl/rsa.h'),
       ],
@@ -235,7 +238,12 @@ const _boringSslEnums = {'point_conversion_form_t'};
 
 const _boringSslUnnamedEnums = {'ERR_LIB_HKDF'};
 
-const _boringSslStructs = {'cbs_st', 'cbb_st'};
+const _boringSslStructs = {
+  'cbs_st',
+  'cbb_st',
+  'MLKEM1024_private_key',
+  'MLKEM1024_public_key',
+};
 
 const _boringSslTypedefs = {
   'BIGNUM',
@@ -368,6 +376,13 @@ const _boringSslFunctions = {
   'webcrypto_HMAC_Init_ex',
   'webcrypto_HMAC_size',
   'webcrypto_HMAC_Update',
+  'webcrypto_MLKEM1024_decap',
+  'webcrypto_MLKEM1024_encap',
+  'webcrypto_MLKEM1024_marshal_public_key',
+  'webcrypto_MLKEM1024_parse_public_key',
+  'webcrypto_MLKEM1024_private_key_from_seed',
+  'webcrypto_MLKEM1024_public_from_private',
+  'webcrypto_OPENSSL_cleanse',
   'webcrypto_OPENSSL_malloc',
   'webcrypto_PKCS5_PBKDF2_HMAC',
   'webcrypto_RAND_bytes',
