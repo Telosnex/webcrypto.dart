@@ -169,6 +169,9 @@ Future<void> generateBoringSslBindings(Uri packageRoot) {
         packageRoot.resolve('third_party/boringssl/src/include/openssl/hmac.h'),
         packageRoot.resolve('third_party/boringssl/src/include/openssl/mem.h'),
         packageRoot.resolve(
+          'third_party/boringssl/src/include/openssl/mldsa.h',
+        ),
+        packageRoot.resolve(
           'third_party/boringssl/src/include/openssl/mlkem.h',
         ),
         packageRoot.resolve('third_party/boringssl/src/include/openssl/rand.h'),
@@ -241,6 +244,8 @@ const _boringSslUnnamedEnums = {'ERR_LIB_HKDF'};
 const _boringSslStructs = {
   'cbs_st',
   'cbb_st',
+  'MLDSA65_public_key',
+  'MLDSA87_public_key',
   'MLKEM1024_private_key',
   'MLKEM1024_public_key',
 };
@@ -376,6 +381,10 @@ const _boringSslFunctions = {
   'webcrypto_HMAC_Init_ex',
   'webcrypto_HMAC_size',
   'webcrypto_HMAC_Update',
+  'webcrypto_MLDSA65_parse_public_key',
+  'webcrypto_MLDSA65_verify',
+  'webcrypto_MLDSA87_parse_public_key',
+  'webcrypto_MLDSA87_verify',
   'webcrypto_MLKEM1024_decap',
   'webcrypto_MLKEM1024_encap',
   'webcrypto_MLKEM1024_marshal_public_key',
