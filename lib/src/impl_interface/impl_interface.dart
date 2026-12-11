@@ -32,6 +32,7 @@ part 'impl_interface.rsapss.dart';
 part 'impl_interface.rsassapkcs1v15.dart';
 part 'impl_interface.digest.dart';
 part 'impl_interface.random.dart';
+part 'impl_interface.mlkem.dart';
 
 /// A key-pair as returned from key generation.
 typedef KeyPair<T, S> = ({T privateKey, S publicKey});
@@ -89,6 +90,8 @@ abstract interface class WebCryptoImpl {
   StaticRsaPssPublicKeyImpl get rsaPssPublicKey;
   StaticRsaSsaPkcs1v15PrivateKeyImpl get rsaSsaPkcs1v15PrivateKey;
   StaticRsaSsaPkcs1v15PublicKeyImpl get rsaSsaPkcs1v15PublicKey;
+  StaticMlKem1024PrivateKeyImpl get mlKem1024PrivateKey;
+  StaticMlKem1024PublicKeyImpl get mlKem1024PublicKey;
   HashImpl get sha1;
   HashImpl get sha256;
   HashImpl get sha384;

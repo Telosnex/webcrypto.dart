@@ -30,7 +30,7 @@ import '../impl_stub/impl_stub.dart'
     show webCryptImpl;
 
 export '../impl_interface/impl_interface.dart'
-    show KeyPair, EllipticCurve, OperationError;
+    show KeyPair, EllipticCurve, OperationError, MlKem1024Lengths;
 
 part 'webcrypto.aescbc.dart';
 part 'webcrypto.aesctr.dart';
@@ -45,6 +45,7 @@ part 'webcrypto.random.dart';
 part 'webcrypto.rsaoaep.dart';
 part 'webcrypto.rsapss.dart';
 part 'webcrypto.rsassapkcs1v15.dart';
+part 'webcrypto.mlkem.dart';
 
 void _checkRsaModulusLength(int modulusLength) {
   if (modulusLength < 0 || modulusLength > 0xffffffff) {
