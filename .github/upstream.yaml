@@ -15,4 +15,6 @@ sources:
     pin: 0fa20bdc3d790aee9caec65a9cf88b6e499c153d
     lag_days: 7
     # Upstream moved BoringSSL to package:boring (PR #475). Not merged yet.
-    seen: 15fa6976ebd2c4605cf34b4079e3eaf3f8c67887
+    # 0.6.3 and 0.6.4 add nothing this fork uses: the boring bump, CI and
+    # doc snippets only.
+    seen: 95eaaaffbf003749e455be8dd6f99693b12ff40a
